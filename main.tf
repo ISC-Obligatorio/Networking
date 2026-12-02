@@ -48,16 +48,6 @@ resource "aws_subnet" "subnet-privada-rds-1" {
   }
 }
 
-resource "aws_subnet" "subnet-privada-rds-2" {
-  vpc_id                    = aws_vpc.vpc-e-commerce.id
-  cidr_block                = var.subnet-privada-rds-2
-  availability_zone         = var.availability-zone-az2
-  map_public_ip_on_launch   = false
-  tags = {
-    Name = "private-subnet-rds-2"
-  }
-}
-
 # Tabla de ruteo publica
 resource "aws_route_table" "rt-publica" {
     vpc_id = aws_vpc.vpc-e-commerce.id
@@ -91,10 +81,5 @@ resource "aws_route_table" "rt-privada-rds" {
 
 resource "aws_route_table_association" "rt-privada-rds-1" {
     subnet_id       = aws_subnet.subnet-privada-rds-1.id
-    route_table_id  = aws_route_table.rt-privada-rds.id
-}
-
-resource "aws_route_table_association" "rt-privada-rds-2" {
-    subnet_id       = aws_subnet.subnet-privada-rds-2.id
     route_table_id  = aws_route_table.rt-privada-rds.id
 }
